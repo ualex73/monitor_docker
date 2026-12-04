@@ -1,7 +1,22 @@
 {
     "services": {
         "restart": {
+            "description": "\u91cd\u542f\u5bb9\u5668\u3002\u8be5\u5bb9\u5668\u5fc5\u987b\u5df2\u5728 monitor_docker \u4e2d\u914d\u7f6e\u3002",
+            "fields": {
+                "server": {
+                    "description": "\u914d\u7f6e\u4e2d\u6307\u5b9a\u7684\u670d\u52a1\u5668\u540d\u79f0\u3002\u4ec5\u914d\u7f6e\u4e86\u591a\u4e2a Docker \u4e3b\u673a\u65f6\u9700\u8981\u586b\u5199\u3002",
+                    "name": "\u670d\u52a1\u5668"
+                },
+                "name": {
+                    "description": "\u5bb9\u5668\u540d\u79f0\u3002",
+                    "name": "\u540d\u79f0"
+                }
+            },
             "name": "\u91cd\u65b0\u5f00\u59cb"
+        },
+        "reload": {
+            "description": "\u91cd\u65b0\u52a0\u8f7d\u6240\u6709 monitor_docker \u5b9e\u4f53\u3002",
+            "name": "\u91cd\u65b0\u52a0\u8f7d"
         }
     }
 }
