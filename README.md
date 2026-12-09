@@ -114,10 +114,10 @@ appdaemon: AppDaemon - Will match anything with "appdaemon"
 
 | Parameter                   | Type                       | Description                                                           |
 | --------------------------- | -------------------------- | --------------------------------------------------------------------- |
-| name                        | string         (Required)  | Client name of Docker daemon. Defaults to `Docker`.                   |
-| url                         | string         (Optional)  | Host URL of Docker daemon. Defaults to `unix://var/run/docker.sock`. Remote Docker daemon via TCP socket is also supported, use e.g. `http://ip:2375`. Do NOT add a slash add the end, this will invalidate the URL. For TLS support see the Q&A section. SSH is not supported. |
+| name                        | string         (Optional)  | Client name of Docker daemon. Defaults to `Docker`.                   |
+| url                         | string         (Optional)  | Host URL of Docker daemon. Defaults to `unix://var/run/docker.sock`. Remote Docker daemon via TCP socket is also supported, use e.g. `http://ip:2375`. Do NOT add a slash at the end, this will invalidate the URL. For TLS support see the Q&A section. SSH is not supported. |
 | scan_interval               | time_period    (Optional)  | Update interval. Defaults to 10 seconds.                              |
-| retry                       | time_period    (Optional)  | Retry interval when a TCP error is detected. Defaults to 60 seconds.  |
+| retry                       | integer        (Optional)  | Retry interval when a TCP error is detected. Defaults to 60 seconds.  |
 | certpath                    | string         (Optional)  | If a TCP socket is used, you can define your Docker certificate path, forcing Monitor Docker to enable TLS. The filenames must be `ca.pem`, `cert.pem` and `key.pem`|
 | containers                  | list           (Optional)  | Array of containers to monitor. Defaults to all containers.           |
 | containers_exclude          | list           (Optional)  | Array of containers to be excluded from monitoring, when all containers are included. |
@@ -127,8 +127,10 @@ appdaemon: AppDaemon - Will match anything with "appdaemon"
 | sensorname                  | string         (Optional)  | Sensor string to format the name used in Home Assistant. Defaults to `{name} {sensor}`, where `{name}` is the container name and `{sensor}` is e.g. Memory, Status, Network speed Up |
 | switchname                  | string         (Optional)  | Switch string to format the name used in Home Assistant. Defaults to `{name}`, where `{name}` is the container name. |
 | switchenabled               | boolean / list (Optional)  | Enable/Disable the switch entity for containers (Default: `True` Enabled switch for all containers, `False`: Disabled switch for all containers). Or specify a list of containers for which to enable switch entities. |
-| buttonenabled               | boolean        (Optional)  | Enable/Disable the button entity for containers (Default: `False` Enabled button for all containers, `False`: Disabled button for all containers). Or specify a list of containers for which to enable button entities. | 
+| buttonenabled               | boolean / list (Optional)  | Enable restart buttons for all containers (`True`), disable them for all containers (`False`, the default), or specify a list of container names for which to enable restart buttons. |
+| buttonname                  | string         (Optional)  | Format for the restart button name in Home Assistant. Defaults to `{name} Restart`, where `{name}` is the container name (or its renamed display name). |
 | precision_cpu               | integer        (Optional)  | Precision of CPU usage percentage (Default: 2) |
+| precision_disk_mb           | integer        (Optional)  | Precision of disk read/write statistics in MB (Default: 2) |
 | precision_memory_mb         | integer        (Optional)  | Precision of memory usage in MB (Default: 2) |
 | precision_memory_percentage | integer        (Optional)  | Precision of memory usage in percentage (Default: 2) |
 | precision_network_kb        | integer        (Optional)  | Precision of network bandwidth in kB (Default: 2) |
